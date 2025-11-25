@@ -264,9 +264,9 @@ bool FindInstancesCmd::DoExecute(SBDebugger d, char** cmd,
     auto it = pagination_.current_page == 0
                   ? t->GetInstances().begin()
                   : std::next(t->GetInstances().begin(), initial_p_offset);
-    for (; it != t->GetInstances().end() &&
-           it != (std::next(t->GetInstances().begin(), final_p_offset));
-         ++it) {
+
+    auto end_it = std::next(t->GetInstances().begin(), final_p_offset);
+    for (; it != t->GetInstances().end() && it != end_it; ++it) {
       Error err;
       v8::Value v8_value(llscan_->v8(), *it);
       Printer printer(llscan_->v8(), printer_options);

@@ -89,7 +89,7 @@ void Map::Load() {
                    "class_Map__constructor__Object");
   if (kMaybeConstructorOffset == -1) {
     kMaybeConstructorOffset =
-        LoadConstant("class_Map__constructor_or_back_pointer__Object");
+        LoadConstant("class_Map__constructor_or_back_pointer__Tagged_Object_");
   }
 
   kInstanceDescriptorsOffset = LoadConstant({
@@ -134,6 +134,10 @@ void JSObject::Load() {
   kPropertiesOffset =
       LoadConstant("class_JSReceiver__raw_properties_or_hash__Object",
                    "class_JSReceiver__properties__FixedArray");
+  if (kPropertiesOffset == -1) {
+    kPropertiesOffset = LoadConstant(
+        "class_JSReceiver__raw_properties_or_hash__Tagged_Object_");
+  }
 
   kElementsOffset = LoadConstant("class_JSObject__elements__Object");
   kInternalFieldsOffset =
@@ -187,6 +191,8 @@ void SharedInfo::Load() {
       LoadConstant("class_SharedFunctionInfo__function_data__Object");
   kNameOrScopeInfoOffset =
       LoadConstant("class_SharedFunctionInfo__name_or_scope_info__Object");
+  if (kNameOrScopeInfoOffset == -1) 
+    kNameOrScopeInfoOffset = LoadConstant("class_SharedFunctionInfo__name_or_scope_info__Tagged_Object_");
   kNameOffset = LoadConstant("class_SharedFunctionInfo__raw_name__Object",
                              "class_SharedFunctionInfo__name__Object");
   kInferredNameOffset =
